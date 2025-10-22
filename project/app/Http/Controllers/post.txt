@@ -1,0 +1,111 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\PostModel;
+use App\Models\CategoriesModel;
+use Illuminate\Http\Request;
+
+class PostController extends Controller
+{
+    // ==========================
+    // แสดง feed ทั้งหมด
+    // ==========================
+    public function index()
+    {
+        $posts = PostModel::with(['user', 'category'])
+            ->orderBy('created_at', 'desc')
+            ->get();
+
+        $categories = CategoriesModel::all();
+
+        return view('feed.index', compact('posts', 'categories'));
+    }
+
+    // ==========================
+    // แสดงโพสต์ตามหมวดหมู่
+    // ==========================
+    public function filterByCategory($category_id)
+    {
+        $posts = PostModel::with(['user', 'category'])
+            ->where('category_id', $category_id)
+            ->orderBy('created_at', 'desc')
+            ->get();
+
+        $categories = CategoriesModel::all();
+
+        return view('feed.index', compact('posts', 'categories', 'category_id'));
+    }
+
+    // ==========================
+    // แสดงฟอร์มสร้างโพสต์
+    // ==========================
+    public function create()
+    {
+        $categories = CategoriesModel::all();
+        return view('feed.create', compact('categories'));
+    }
+
+    // ==========================
+    // บันทึกโพสต์ใหม่
+    // ==========================
+    public function store(Request $request)
+    {
+        $request->validate([
+            'title'       => 'required|max:255',
+            'content'     => 'required',
+            'category_id' => 'required|exists:categories,category_id',
+            'image_url'   => 'nullable|url',
+        ]);
+
+        PostModel::create([
+            'user_id'     => session('user_id'), // หรือใช้ Auth::id() ถ้ามีระบบ Auth
+            'category_id' => $request->category_id,
+            'title'       => $request->title,
+            'content'     => $request->content,
+            'image_url'   => $request->image_url,
+        ]);
+
+        return redirect()->route('feed')->with('success', 'โพสต์เรียบร้อยแล้ว!');
+    }
+
+    // ==========================
+    // แสดงฟอร์มแก้ไขโพสต์
+    // ==========================
+    public function edit(PostModel $post)
+    {
+        $categories = CategoriesModel::all();
+        return view('feed.edit', compact('post', 'categories'));
+    }
+
+    // ==========================
+    // อัปเดตโพสต์
+    // ==========================
+    public function update(Request $request, PostModel $post)
+    {
+        $request->validate([
+            'title'       => 'required|max:255',
+            'content'     => 'required',
+            'image_url'   => 'nullable|url',
+            'category_id' => 'required|exists:categories,category_id',
+        ]);
+
+        $post->update([
+            'title'       => $request->title,
+            'content'     => $request->content,
+            'image_url'   => $request->image_url,
+            'category_id' => $request->category_id,
+        ]);
+
+        return redirect()->route('feed')->with('success', 'แก้ไขโพสต์เรียบร้อยแล้ว!');
+    }
+
+    // ==========================
+    // ลบโพสต์
+    // ==========================
+    public function destroy(PostModel $post)
+    {
+        $post->delete();
+        return redirect()->route('feed')->with('success', 'ลบโพสต์เรียบร้อยแล้ว!');
+    }
+}

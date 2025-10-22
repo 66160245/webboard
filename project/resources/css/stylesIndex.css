@@ -1,0 +1,179 @@
+body {
+    background-color: #f0f2f5;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.navbar {
+    background: linear-gradient(90deg, #4facfe 0%, #7deff5ff 100%);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+}
+
+.navbar .navbar-brand {
+    color: white !important;
+    font-size: 1.5rem;
+}
+
+.navbar .dropdown-menu {
+    border-radius: 12px;
+    padding: 0.5rem 0;
+}
+
+.sidebar .p-3 {
+    background-color: #fff;
+    border-radius: 16px;
+}
+
+.category-link {
+    transition: all 0.3s ease-in-out;
+    border-radius: 12px;
+    padding: 0.6rem 1rem;
+}
+
+.category-link:hover {
+    background: linear-gradient(90deg, #4facfe, #00f2fe);
+    color: white !important;
+    transform: translateX(5px);
+}
+
+.sidebar {
+    position: sticky;
+    top: 90px;
+    align-self: flex-start;
+}
+
+.post-card {
+    border-radius: 16px;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    background-color: #fff;
+}
+
+.post-card:hover {
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    transform: translateY(-2px);
+}
+
+.post-image {
+    border-radius: 14px;
+    max-height: 400px;
+    object-fit: cover;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.btn-primary {
+    background: linear-gradient(90deg, #4facfe, #00f2fe);
+    border: none;
+    transition: all 0.2s ease-in-out;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(90deg, #00f2fe, #4facfe);
+    transform: scale(1.05);
+}
+
+.btn-outline-primary {
+    border: 2px solid #ff7e5f;
+    color: #ff7e5f;
+    font-weight: 600;
+}
+
+.btn-outline-primary:hover {
+    background: linear-gradient(to right, #ff7e5f, #feb47b);
+    color: white;
+    transform: scale(1.05);
+}
+
+.floating-btn {
+    position: fixed;
+    bottom: 35px;
+    right: 35px;
+    background: linear-gradient(to right, #ff7e5f, #feb47b);
+    color: #fff;
+    width: 70px;
+    height: 70px;
+    font-size: 2rem;
+    border-radius: 50%;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease-in-out;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.floating-btn:hover {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.btn-login {
+    background-color: #ffffff;
+    border: 2px solid #4facfe;
+    color: #4facfe;
+    font-weight: 600;
+    border-radius: 10px;
+    padding: 0.5rem 1.2rem;
+    transition: all 0.2s ease-in-out;
+}
+
+.btn-login:hover {
+    background-color: #4facfe;
+    color: #ffffff;
+    transform: scale(1.05);
+}
+
+.comment-card {
+    background-color: #f9f9f9;
+    border-radius: 12px;
+    padding: 10px;
+    border: 1px solid #e0e0e0;
+}
+
+.comment-img {
+    max-width: 120px;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+.btn-comment-edit,
+.btn-comment-delete,
+.btn-comment-save {
+    background-color: transparent;
+    font-size: 0.8rem;
+    padding: 2px 6px;
+    border-radius: 6px;
+    transition: all 0.2s;
+}
+
+.btn-comment-edit {
+    color: #0d6efd;
+    border: 1px solid #0d6efd;
+}
+
+.btn-comment-edit:hover {
+    background-color: #0d6efd;
+    color: #fff;
+}
+
+.btn-comment-delete {
+    color: #dc3545;
+    border: 1px solid #dc3545;
+}
+
+.btn-comment-delete:hover {
+    background-color: #dc3545;
+    color: #fff;
+}
+
+.btn-comment-save {
+    color: #198754;
+    border: 1px solid #198754;
+}
+
+.btn-comment-save:hover {
+    background-color: #198754;
+    color: #fff;
+}
+
+form input[type="text"],
+form input[type="file"] {
+    border-radius: 12px;
+}

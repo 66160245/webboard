@@ -1,0 +1,57 @@
+services:
+  Lavaletest:
+    depends_on:
+      - DB
+    build:
+      dockerfile: Dockerfile
+    container_name: Laravel
+    image: laravelsail/php82-composer:latest
+    working_dir: /var/www/html
+    command: php artisan serve --host=0.0.0.0 --port=8000
+    environment:
+      - DB_HOST=DB
+      - DB_USERNAME=root
+      - DB_DATABASE=mywebboard
+      - DB_PASSWORD=yellow
+    ports:
+      - "8000:8000"
+    networks:
+      - Dev_net
+    restart: always
+    volumes:
+      - ./:/var/www/html
+
+  DB:
+    container_name: DB
+    image: mysql:latest
+    environment:
+      - MYSQL_ROOT_PASSWORD=yellow
+      - MYSQL_DATABASE=mywebboard
+    ports:
+      - "3306:3306"
+    networks:
+      - Dev_net
+    restart: always
+    volumes:
+      - db_data:/var/lib/mysql
+
+  phpmyadmin:
+    container_name: phpmyadmin
+    image: phpmyadmin/phpmyadmin:latest
+    environment:
+      - PMA_HOST=DB
+      - PMA_USER=root
+      - PMA_PASSWORD=yellow
+    ports:
+      - "8080:80"
+    depends_on:
+      - DB
+    networks:
+      - Dev_net
+    restart: always
+
+networks:
+  Dev_net:
+
+volumes:
+  db_data:
